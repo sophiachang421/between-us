@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3eb">
+<title>Between Us — Product Deck</title>
+<style>
+:root{--ink:#222522;--muted:#74776f;--paper:#f7f3eb;--card:#fffdf8;--line:#e7e1d6;--coral:#ef806c;--yellow:#f2c969;--blue:#9db9d3;--green:#a8b99b;--lav:#c5b5d8;--shadow:0 18px 55px #37352b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif}
+button{font:inherit;cursor:pointer}.topbar{height:68px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f7f3ebed;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.brand{font-weight:850;letter-spacing:-.06em;font-size:22px}.brand span{color:var(--coral)}.topnote{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.shell{max-width:1240px;margin:auto;padding:34px clamp(18px,5vw,72px) 70px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:46px}
+.sidebar{position:sticky;top:104px;align-self:start}.side-label{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:800;margin:8px 0 14px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;color:#72766e;font-size:12px;display:flex;gap:10px;align-items:center;transition:.2s}.nav button:hover{background:#ece7dd;color:var(--ink)}.nav button.active{background:#fffdf8;color:var(--ink);box-shadow:0 3px 12px #28251b0c;font-weight:750}.nav .num{font-size:10px;color:#a4a195;font-variant-numeric:tabular-nums}
+.main{min-width:0}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8b8d82;font-weight:800;margin-bottom:18px}.slide{display:none;animation:rise .35s ease}.slide.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(48px,8vw,92px);line-height:.94;letter-spacing:-.075em;margin:0 0 24px;font-weight:850}h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.06em;line-height:1.04;margin:0 0 18px}h3{font-size:18px;letter-spacing:-.03em;margin:0 0 9px}p{line-height:1.75;color:#62665e;margin:0 0 14px}.lead{font-size:clamp(17px,2vw,21px);max-width:680px;color:#5d625a}.hero{min-height:510px;display:flex;flex-direction:column;justify-content:center;position:relative;padding:30px 0 70px}.hero .scribble{position:absolute;right:3%;top:12%;width:170px;height:170px;border-radius:50%;background:var(--yellow);opacity:.75;filter:blur(.2px);z-index:-1}.hero .submark{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#85877e;margin-top:32px}.hero h1 em{font-style:normal;color:var(--coral)}.hero-bottom{display:flex;align-items:center;gap:12px;margin-top:45px;color:#7c8076;font-size:12px}
+.pill{display:inline-flex;padding:7px 11px;border-radius:99px;background:#eee9df;font-size:11px;font-weight:750;letter-spacing:.04em;color:#686b62;margin:0 5px 7px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);min-height:150px}.tile p{font-size:13px;margin:0}.tile .symbol{font-size:24px;margin-bottom:18px}.tile.coral{background:#fbe4dc;border-color:#f4d2c8}.tile.yellow{background:#f8edca;border-color:#efe1b7}.tile.blue{background:#e5edf4;border-color:#d6e2ed}.tile.green{background:#e7ede2;border-color:#d9e3d2}.tile.lav{background:#eee8f3;border-color:#e2d9ec}
+.quote{margin:28px 0;padding:24px 28px;border-left:4px solid var(--coral);background:#fffaf2;border-radius:0 14px 14px 0;font-size:clamp(19px,3vw,27px);line-height:1.4;letter-spacing:-.04em;font-weight:750}
+.flow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:26px 0}.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 17px;font-size:13px;font-weight:750}.arrow{color:#b2aa9d}
+.table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--card);border-radius:16px;overflow:hidden;font-size:13px}.table th,.table td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.table th{color:#898b81;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:#f1ede5}.table tr:last-child td{border-bottom:0}
+.roadmap{display:grid;gap:12px;margin:25px 0}.phase{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:18px;border:1px solid var(--line);background:var(--card);border-radius:16px}.phase strong{font-size:12px;color:var(--coral);letter-spacing:.08em}.phase p{font-size:13px;margin:5px 0 0}
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:42px;padding-top:20px;border-top:1px solid var(--line);color:#9a9b91;font-size:11px}.controls{display:flex;align-items:center;gap:9px}.controls button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:10px 15px;color:var(--ink);font-size:12px;font-weight:750}.controls button.primary{background:var(--ink);color:white;border-color:var(--ink)}.controls button:disabled{opacity:.35;cursor:not-allowed}.progress{height:3px;background:#e8e2d7;position:fixed;top:67px;left:0;right:0;z-index:11}.progress span{height:100%;display:block;background:var(--coral);width:0;transition:width .25s}
+.small{font-size:12px!important;color:#85877e!important}.checklist{display:grid;gap:10px;margin:20px 0}.check{display:flex;gap:12px;align-items:flex-start;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13px}.check b{color:var(--coral)}
+@media(max-width:850px){.shell{grid-template-columns:1fr;gap:22px;padding-top:20px}.sidebar{position:static}.nav{display:flex;overflow:auto;padding-bottom:6px}.nav button{white-space:nowrap;flex-shrink:0}.side-label{display:none}.hero{min-height:420px}.hero .scribble{width:120px;height:120px;right:2%}.grid.three{grid-template-columns:1fr}.grid{gap:10px}.tile{min-height:0;padding:18px}.topnote{display:none}}
+@media(max-width:520px){.phase{grid-template-columns:1fr;gap:5px}.footer{align-items:flex-start;gap:12px;flex-direction:column}.controls{width:100%;justify-content:space-between}.quote{padding:19px}.hero{min-height:380px}}
+@media print{.topbar,.sidebar,.progress,.controls{display:none!important}.shell{display:block;padding:0}.slide{display:block!important;page-break-after:always}.hero{min-height:90vh}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">between<span>.</span>us</div><div class="topnote">Product vision · 2026</div></header>
+<div class="progress"><span id="progress"></span></div>
+<div class="shell">
+<aside class="sidebar"><div class="side-label">THE DECK / 14 CHAPTERS</div><nav class="nav" id="nav"></nav></aside>
+<main class="main">
+<section class="slide active" data-title="封面">
+ <div class="hero"><div class="scribble"></div><div class="eyebrow">A conversation game for two</div><h1>Between<br><em>Us.</em></h1><p class="lead">Get to know me,<br>again and again.</p><div class="hero-bottom"><span class="pill">PRODUCT VISION</span><span class="pill">PRD · CONCEPT DECK</span></div><div class="submark">A little more curious. A little more connected.</div></div>
+</section>
+<section class="slide" data-title="產品願景">
+ <div class="eyebrow">01 / The why</div><h2>讓每一次聊天，<br>都更靠近一點。</h2><p class="lead">Between Us 是一款為兩個人設計的對話卡牌體驗。它不測驗誰比較懂誰，而是創造一個舒服、有趣又有深度的入口，讓彼此持續認識、分享和留下回憶。</p>
+ <div class="grid three"><div class="tile coral"><div class="symbol">♡</div><h3>Connect</h3><p>透過好問題，打開平常不一定會聊到的話題。</p></div><div class="tile yellow"><div class="symbol">✳</div><h3>Discover</h3><p>每個人都會變，關係也值得持續重新認識。</p></div><div class="tile blue"><div class="symbol">▤</div><h3>Remember</h3><p>把答案存下來，讓對話成為共同記憶。</p></div></div>
+ <div class="quote">不是要找到標準答案，而是多一個理解彼此的理由。</div>
+</section>
+<section class="slide" data-title="定位與差異">
+ <div class="eyebrow">02 / Positioning</div><h2>不是心理測驗。<br>是兩個人的小冒險。</h2><div class="grid"><div class="tile"><h3>What it is</h3><p>一款以提問、分享、猜測與回顧為核心的雙人對話遊戲。</p></div><div class="tile"><h3>What it isn't</h3><p>不是人格分析、感情診斷，也不替關係打分數。</p></div><div class="tile green"><h3>情緒價值</h3><p>好奇、被聽見、被理解，以及一起發現新事物。</p></div><div class="tile lav"><h3>長期價值</h3><p>答案會隨時間改變，讓每次重玩都有新的意義。</p></div></div>
+ <p class="small">核心標語：Get to know me, again and again.</p>
+</section>
+<section class="slide" data-title="目標使用者">
+ <div class="eyebrow">03 / Who it's for</div><h2>從親密關係開始，<br>為兩個人而設計。</h2><p class="lead">第一階段聚焦情侶，尤其是想增加深度交流、遠距維繫連結，或單純想一起玩點新東西的兩個人。</p>
+ <div class="grid"><div class="tile coral"><span class="pill">NEW COUPLES</span><h3>還在探索彼此</h3><p>想自然地聊價值觀、成長背景、期待與生活習慣。</p></div><div class="tile blue"><span class="pill">LONG-DISTANCE</span><h3>分隔兩地</h3><p>不能常常見面，也想有一個專屬的共同活動。</p></div><div class="tile yellow"><span class="pill">LONG-TERM</span><h3>穩定交往中</h3><p>想跳脫日常瑣事，重新發現對方的不同面向。</p></div><div class="tile green"><span class="pill">QUALITY TIME</span><h3>想好好相處</h3><p>把手機放一邊，用一段時間專心聽對方說話。</p></div></div>
+</section>
+<section class="slide" data-title="遊戲體驗">
+ <div class="eyebrow">04 / The experience</div><h2>抽一張卡，<br>交換兩個真實答案。</h2><div class="flow"><div class="step">選擇主題</div><span class="arrow">→</span><div class="step">抽出問題</div><span class="arrow">→</span><div class="step">各自回答</div><span class="arrow">→</span><div class="step">一起揭曉</div><span class="arrow">→</span><div class="step">收藏回憶</div></div>
+ <div class="grid"><div class="tile yellow"><h3>Pass-and-Play</h3><p>同一台裝置輪流作答。提交後交給另一半，雙方完成才一起揭曉。</p></div><div class="tile blue"><h3>Remote Play</h3><p>兩人用自己的裝置加入同一個房間，答案即時同步，完成後一起揭曉。</p></div></div>
+ <p class="small">設計原則：低壓力、沒有答題對錯、可以跳過任何不想回答的問題。</p>
+</section>
+<section class="slide" data-title="互動與遊戲規則">
+ <div class="eyebrow">05 / Interaction</div><h2>讓分享有安全感，<br>讓節奏保持輕盈。</h2>
+ <div class="checklist"><div class="check"><b>01</b><div><strong>雙方答案分開保存</strong><br><span class="small">在兩人都提交之前，不顯示對方答案。</span></div></div><div class="check"><b>02</b><div><strong>可以跳過，也可以稍後回答</strong><br><span class="small">不讓遊戲變成壓力或考試。</span></div></div><div class="check"><b>03</b><div><strong>揭曉後可以追問</strong><br><span class="small">鼓勵自然延伸，不強制產生分數。</span></div></div><div class="check"><b>04</b><div><strong>收藏值得記住的回答</strong><br><span class="small">把當下的想法留下來，未來可以回頭看。</span></div></div></div>
+</section>
+<section class="slide" data-title="問題卡片設計">
+ <div class="eyebrow">06 / Question system</div><h2>由淺入深，<br>但不把深度當成競賽。</h2><p class="lead">題庫以原創問題為主，借鑑「透過提問認識一個人」的概念，不複製既有商業卡牌的題目文字。</p>
+ <div class="grid three"><div class="tile green"><span class="pill">WARM UP</span><h3>暖身題</h3><p>日常、偏好、輕鬆小事。</p></div><div class="tile yellow"><span class="pill">★</span><h3>一顆星</h3><p>生活習慣、個人喜好、回憶。</p></div><div class="tile blue"><span class="pill">★★</span><h3>兩顆星</h3><p>價值觀、關係、選擇與期待。</p></div><div class="tile lav"><span class="pill">★★★</span><h3>三顆星</h3><p>脆弱、人生轉折、深層信念。</p></div><div class="tile coral"><span class="pill">COUPLE SPECIAL</span><h3>伴侶專屬</h3><p>我們的相處、未來、共同記憶。</p></div><div class="tile"><span class="pill">MVP CONTENT</span><h3>初始題庫</h3><p>建議先上線 80–120 題，再依使用回饋擴充。</p></div></div>
+</section>
+<section class="slide" data-title="產品需求">
+ <div class="eyebrow">07 / Product requirements</div><h2>MVP 要先把核心體驗<br>做得完整而可靠。</h2>
+ <table class="table"><thead><tr><th>模組</th><th>第一版需求</th><th>優先級</th></tr></thead><tbody>
+ <tr><td>帳號與配對</td><td>建立個人帳號、建立雙人房間、邀請伴侶加入</td><td>Must</td></tr>
+ <tr><td>遊戲模式</td><td>同裝置輪流 / 遠端同步兩種模式</td><td>Must</td></tr>
+ <tr><td>抽卡體驗</td><td>主題篩選、隨機抽題、翻牌動畫、跳過</td><td>Must</td></tr>
+ <tr><td>回答與揭曉</td><td>雙方獨立提交、完成後揭曉、避免提前讀取</td><td>Must</td></tr>
+ <tr><td>收藏與紀錄</td><td>收藏題目、保存答案、查看過往場次</td><td>Must</td></tr>
+ <tr><td>回顧</td><td>場次摘要、回答時間、再次閱讀</td><td>Should</td></tr>
+ </tbody></table>
+</section>
+<section class="slide" data-title="使用者旅程">
+ <div class="eyebrow">08 / User journey</div><h2>第一次使用，<br>三分鐘內開始聊天。</h2>
+ <div class="roadmap"><div class="phase"><strong>01 · JOIN</strong><div><h3>建立你們的空間</h3><p>註冊 / 登入 → 建立 couple room → 分享邀請連結或代碼。</p></div></div><div class="phase"><strong>02 · CHOOSE</strong><div><h3>選擇今天的聊天心情</h3><p>選擇遊戲模式、主題分類與題目深度。</p></div></div><div class="phase"><strong>03 · PLAY</strong><div><h3>回答、交換、揭曉</h3><p>抽卡 → 雙方作答 → 一起揭曉 → 自由延伸對話。</p></div></div><div class="phase"><strong>04 · KEEP</strong><div><h3>把今天留下來</h3><p>收藏回答、查看本場摘要，未來再回來比較。</p></div></div></div>
+</section>
+<section class="slide" data-title="視覺與品牌">
+ <div class="eyebrow">09 / Visual direction</div><h2>像一本有溫度的<br>小誌，也像一副卡牌。</h2><p class="lead">Playful、現代、帶一點編輯設計感。避免過度粉嫩或制式戀愛 App 的視覺語言。</p>
+ <div class="grid three"><div class="tile coral"><h3>Coral</h3><p>溫暖、活潑、帶出情緒。</p></div><div class="tile yellow"><h3>Butter</h3><p>輕鬆、好奇、遊戲感。</p></div><div class="tile blue"><h3>Sky</h3><p>安定、清爽、留白。</p></div><div class="tile green"><h3>Sage</h3><p>自然、舒服、陪伴感。</p></div><div class="tile lav"><h3>Lavender</h3><p>柔軟、想像力、細膩。</p></div><div class="tile"><h3>Typography</h3><p>清楚易讀的大標題，搭配簡潔的繁體中文內文。</p></div></div>
+ <p class="small">UI 關鍵字：editorial · tactile · playful · warm · spacious</p>
+</section>
+<section class="slide" data-title="技術架構">
+ <div class="eyebrow">10 / Technical architecture</div><h2>先用輕量技術，<br>保留未來擴充空間。</h2>
+ <div class="grid"><div class="tile"><span class="pill">FRONTEND</span><h3>React + TypeScript</h3><p>搭配 Tailwind CSS，適合快速打造互動式、響應式介面。</p></div><div class="tile"><span class="pill">BACKEND</span><h3>Supabase</h3><p>Auth、Postgres、Realtime，支援雙人房間與同步作答。</p></div><div class="tile"><span class="pill">DEPLOY</span><h3>Vercel</h3><p>前端部署、預覽網址、自訂網域與後續迭代。</p></div><div class="tile"><span class="pill">BUILD</span><h3>Lovable</h3><p>用自然語言快速產生初版，再持續檢查與修正。</p></div></div>
+ <div class="quote">Frontend: React + TypeScript + Tailwind<br>Backend: Supabase<br>Hosting: Vercel</div>
+</section>
+<section class="slide" data-title="資料與隱私">
+ <div class="eyebrow">11 / Data & privacy</div><h2>親密的內容，<br>更需要被好好保護。</h2>
+ <p class="lead">答案是私人對話紀錄，不是公開動態。資料架構必須從第一天就以雙人房間為邊界。</p>
+ <table class="table"><thead><tr><th>資料表</th><th>用途</th></tr></thead><tbody><tr><td>profiles</td><td>使用者個人資料</td></tr><tr><td>couples / couple_members</td><td>雙人空間與成員關係</td></tr><tr><td>questions</td><td>題庫、分類、難度</td></tr><tr><td>game_sessions / session_questions</td><td>遊戲場次與抽題順序</td></tr><tr><td>answers</td><td>每位成員的獨立回答</td></tr><tr><td>favorites</td><td>收藏題目與回答</td></tr></tbody></table>
+ <div class="checklist"><div class="check"><b>✓</b><div>啟用 Row Level Security，限制資料只屬於該 couple。</div></div><div class="check"><b>✓</b><div>雙方完成前，不可透過 API 或資料庫查詢偷看答案。</div></div><div class="check"><b>✓</b><div>不把 service-role key 放在前端；敏感操作由安全的伺服器端處理。</div></div></div>
+</section>
+<section class="slide" data-title="產品路線圖">
+ <div class="eyebrow">12 / Roadmap</div><h2>先讓兩個人玩得起來，<br>再讓回憶長出來。</h2>
+ <div class="roadmap"><div class="phase"><strong>PHASE 01<br>MVP</strong><div><h3>Play together</h3><p>雙人房間、邀請、兩種遊戲模式、題庫、雙方回答、揭曉、收藏與歷史紀錄。</p></div></div><div class="phase"><strong>PHASE 02</strong><div><h3>Know each other</h3><p>猜猜對方怎麼回答、延伸追問、收藏清單、回顧體驗優化。</p></div></div><div class="phase"><strong>PHASE 03</strong><div><h3>Grow together</h3><p>關係時間軸、同題跨時間比較、時間膠囊、自訂題目、AI 對話延伸。</p></div></div></div>
+</section>
+<section class="slide" data-title="驗收標準">
+ <div class="eyebrow">13 / Definition of done</div><h2>上線前，確認這些事<br>真的做得到。</h2>
+ <div class="checklist"><div class="check"><b>01</b><div><strong>兩個人能成功配對</strong><br><span class="small">建立房間、加入邀請、重新登入後關係仍存在。</span></div></div><div class="check"><b>02</b><div><strong>兩種模式都能完整玩完一場</strong><br><span class="small">同裝置交接順暢；遠端答案與狀態即時同步。</span></div></div><div class="check"><b>03</b><div><strong>答案在正確時間才揭曉</strong><br><span class="small">未完成前，另一方無法讀取答案內容。</span></div></div><div class="check"><b>04</b><div><strong>回答與收藏不會消失</strong><br><span class="small">刷新、登出、換裝置後仍能查看歷史紀錄。</span></div></div><div class="check"><b>05</b><div><strong>手機與桌機都好用</strong><br><span class="small">主要流程在窄螢幕上也清楚、易操作。</span></div></div></div>
+</section>
+<section class="slide" data-title="結語">
+ <div class="hero"><div class="scribble" style="background:var(--green);right:8%;top:18%"></div><div class="eyebrow">14 / The feeling we want to create</div><h2 style="font-size:clamp(42px,7vw,78px)">Keep asking.<br>Keep listening.<br><em style="color:var(--coral);font-style:normal">Keep choosing</em><br>each other.</h2><p class="lead">讓 Between Us 成為你們想一起打開的地方。<br>不只是今天聊了什麼，而是多年後，還能記得彼此如何慢慢改變。</p><div class="hero-bottom"><span class="pill">BETWEEN US</span><span class="pill">MADE FOR TWO</span></div></div>
+</section>
+<div class="footer"><span id="counter">01 / 14</span><div class="controls"><button id="prev" aria-label="上一頁">← 上一頁</button><button id="next" class="primary">下一頁 →</button></div></div>
+</main></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')],nav=document.getElementById('nav'),progress=document.getElementById('progress'),counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');let current=0;
+slides.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span>${s.dataset.title}`;b.addEventListener('click',()=>show(i));nav.appendChild(b)});
+function show(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle('active',n===current));[...nav.children].forEach((b,n)=>b.classList.toggle('active',n===current));progress.style.width=((current+1)/slides.length*100)+'%';counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=current===0;next.disabled=current===slides.length-1;window.scrollTo({top:0,behavior:'smooth'})}
+prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)});show(0);
+</script>
+</body></html>
