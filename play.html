@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ef">
+<title>Between Us — Let's talk</title>
+<style>
+:root{--ink:#28251f;--muted:#777168;--paper:#fffaf2;--pink:#f6c8c5;--orange:#f5b66e;--yellow:#f5df8a;--green:#c9ddc7;--blue:#c9d9ee;--line:#e8dfd2;--shadow:0 12px 35px rgba(67,48,25,.09)}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,"Noto Sans TC",sans-serif}
+button,input,select,textarea{font:inherit} button{cursor:pointer;border:0}
+.shell{width:min(760px,100%);margin:auto;padding:22px 18px 42px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{font-size:18px;font-weight:850;letter-spacing:.04em}.brand span{color:#c77c70}.tiny{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;font-size:12px;color:var(--muted)}
+h1{font-size:clamp(32px,8vw,52px);line-height:1.08;letter-spacing:-.05em;margin:12px 0}
+.lead{color:var(--muted);line-height:1.7;margin:0 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:750}.field input,.field select,.answer{width:100%;border:1px solid var(--line);background:#fffdf9;border-radius:14px;padding:13px 14px;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.answer:focus{border-color:#d49b7e;box-shadow:0 0 0 3px #f7e6d9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.category{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fff;text-align:left;min-height:72px}.category strong{display:block;font-size:14px}.category small{display:block;color:var(--muted);margin-top:4px}.category.active{border:2px solid #d48b76;background:#fff7f2;padding:12px}
+.primary{background:var(--ink);color:#fff;border-radius:999px;padding:14px 20px;font-weight:750;width:100%;margin-top:14px}.secondary{background:#f5eee4;color:var(--ink);border-radius:999px;padding:12px 16px;font-weight:700}.textbtn{background:transparent;color:var(--muted);padding:10px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.progress{height:6px;background:#eee7dc;border-radius:9px;overflow:hidden;margin:16px 0 22px}.progress span{display:block;height:100%;background:#d48b76;width:0;transition:width .2s}
+.card{position:relative;overflow:hidden;border-radius:28px;padding:25px 22px;min-height:255px;background:var(--yellow);display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(40,37,31,.12);border-radius:50%;right:-55px;top:-65px}.card .q{font-size:clamp(23px,5.5vw,34px);line-height:1.45;font-weight:800;letter-spacing:-.03em;position:relative;z-index:1;margin:26px 0}
+.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750;position:relative;z-index:1}
+.answer{min-height:112px;resize:vertical;line-height:1.6;margin-top:14px}
+.handoff{text-align:center;padding:34px 12px}.handoff .emoji{font-size:52px}.handoff h2{font-size:28px;margin:12px 0 8px}.handoff p{color:var(--muted);line-height:1.7}
+.answers{display:grid;gap:12px;margin-top:18px}.answerbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.answerbox h3{font-size:13px;margin:0 0 8px}.answerbox p{margin:0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.history{margin-top:24px}.history details{border-top:1px solid var(--line);padding:13px 0}.history summary{cursor:pointer;font-weight:750;font-size:14px}.history p{font-size:13px;color:var(--muted);line-height:1.6}
+.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:22px;line-height:1.6}
+@media(min-width:640px){.shell{padding:34px 24px 60px}.panel{padding:30px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><div><div class="brand">BETWEEN <span>US.</span></div><div class="tiny">GET TO KNOW ME, AGAIN AND AGAIN.</div></div><div class="pill">A little closer, one question at a time</div></header>
+
+  <section id="setup">
+    <div class="eyebrow">A TWO-PERSON QUESTION GAME</div>
+    <h1>Let's talk<br>about us.</h1>
+    <p class="lead">放下手機裡的其他事，留一點時間給彼此。選一個分類，輪流回答同一道問題。</p>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="p1">玩家 1</label><input id="p1" maxlength="12" value="我"></div>
+        <div class="field"><label for="p2">玩家 2</label><input id="p2" maxlength="12" value="你"></div>
+      </div>
+      <div class="field"><label>今天想聊什麼？</label>
+        <div class="grid" id="categories">
+          <button class="category active" data-cat="All"><strong>✨ 全部混合</strong><small>讓問題帶路</small></button>
+          <button class="category" data-cat="Share"><strong>🌷 Share</strong><small>分享日常與感受</small></button>
+          <button class="category" data-cat="Discover"><strong>🔎 Discover</strong><small>重新認識彼此</small></button>
+          <button class="category" data-cat="Us"><strong>💗 Us</strong><small>關於我們</small></button>
+          <button class="category" data-cat="Dream"><strong>☁️ Dream</strong><small>想像未來</small></button>
+        </div>
+      </div>
+      <button class="primary" id="start">開始一場對話 →</button>
+    </div>
+    <div class="history" id="history"></div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="top"><div><div class="eyebrow" id="roundLabel">ROUND 1</div><div class="tiny" id="categoryLabel">SHARE</div></div><button class="textbtn" id="quit">結束本場</button></div>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="card" id="questionCard"><div class="meta"><span id="catTag">SHARE</span><span id="count">01 / 12</span></div><div class="q" id="question"></div><div class="meta"><span>BETWEEN US</span><span>✳</span></div></div>
+    <div id="answerStep">
+      <p class="lead" id="turnPrompt"></p>
+      <textarea class="answer" id="answer" maxlength="1000" placeholder="寫下你的想法……"></textarea>
+      <button class="primary" id="submitAnswer">送出回答</button>
+    </div>
+    <div id="handoff" class="panel handoff hidden">
+      <div class="emoji">🤫</div><h2>換另一位回答囉</h2><p id="handoffText">請把手機交給另一位玩家。<br>上一位的答案會先保密。</p>
+      <button class="primary" id="nextPlayer">交給另一位 →</button>
+    </div>
+    <div id="reveal" class="hidden">
+      <div class="eyebrow" style="margin-top:20px">YOUR ANSWERS, TOGETHER</div><h2 style="font-size:25px;margin:8px 0">謝謝你們分享。💗</h2>
+      <div class="answers" id="answerBoxes"></div>
+      <button class="primary" id="nextQuestion">下一題 →</button>
+    </div>
+  </section>
+  <section id="done" class="hidden panel" style="text-align:center">
+    <div style="font-size:48px">💌</div><div class="eyebrow">SESSION COMPLETE</div><h1>Thanks for<br>being here.</h1><p class="lead">每一次分享，都讓彼此多靠近一點。</p><button class="primary" id="backHome">回到首頁</button>
+  </section>
+  <p class="foot">Your little space to connect. Answers are saved only in this browser on this device.<br>Between Us · First playable prototype</p>
+</main>
+<script>
+const QUESTIONS = [
+ {id:"S01",cat:"Share",text:"最近有哪一個很小的瞬間，讓你覺得今天其實還不錯？"},
+ {id:"S02",cat:"Share",text:"當你累了一整天，你最希望另一半怎麼陪伴你？"},
+ {id:"S03",cat:"Share",text:"有什麼事情是你最近很想分享，卻還沒找到機會說的？"},
+ {id:"D01",cat:"Discover",text:"有哪個關於你的特質，是別人通常需要相處久一點才會發現的？"},
+ {id:"D02",cat:"Discover",text:"如果可以重新學會一件事，你最想學什麼？為什麼？"},
+ {id:"D03",cat:"Discover",text:"什麼樣的時刻最容易讓你感到自在、做自己？"},
+ {id:"U01",cat:"Us",text:"你覺得我們一起做過最有「我們風格」的一件事是什麼？"},
+ {id:"U02",cat:"Us",text:"在我們的相處裡，有哪個小習慣是你特別喜歡的？"},
+ {id:"U03",cat:"Us",text:"當我們意見不同時，怎麼做會讓你感覺自己有被理解？"},
+ {id:"R01",cat:"Dream",text:"如果未來能一起安排一段完全不用趕行程的旅行，你想去哪裡、怎麼度過？"},
+ {id:"R02",cat:"Dream",text:"想像理想中的平凡週末，你希望我們會怎麼過？"},
+ {id:"R03",cat:"Dream",text:"未來一年，你有什麼小小的期待，希望我們可以一起完成？"}
+];
+const $=id=>document.getElementById(id);
+let selected="All",deck=[],idx=0,player=0,answers=["",""],session=null;
+const names=()=>[$("p1").value.trim()||"玩家 1",$("p2").value.trim()||"玩家 2"];
+function show(id){["setup","game","done"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function loadHistory(){
+ const h=JSON.parse(localStorage.getItem("bu_history")||"[]");
+ $("history").innerHTML=h.length?'<div class="eyebrow" style="margin-bottom:8px">PAST CONVERSATIONS</div>'+h.slice(0,8).map(s=>`<details><summary>${escapeHtml(s.names.join(" & "))} · ${new Date(s.date).toLocaleDateString("zh-TW")} · ${s.rounds.length} 題</summary>${s.rounds.map(r=>`<p><b>${escapeHtml(r.question)}</b><br>${escapeHtml(r.answers[0]||"（未回答）")}<br>${escapeHtml(r.answers[1]||"（未回答）")}</p>`).join("")}</details>`).join(""):'';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;selected=b.dataset.cat;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b))});
+$("start").onclick=()=>{deck=shuffle(QUESTIONS.filter(q=>selected==="All"||q.cat===selected));idx=0;player=0;session={date:new Date().toISOString(),names:names(),rounds:[]};show("game");renderQuestion()};
+function renderQuestion(){
+ answers=["",""];player=0;$("answer").value="";$("answerStep").classList.remove("hidden");$("handoff").classList.add("hidden");$("reveal").classList.add("hidden");
+ const q=deck[idx];$("roundLabel").textContent=`ROUND ${idx+1}`;$("categoryLabel").textContent=q.cat.toUpperCase();$("catTag").textContent=q.cat.toUpperCase();$("count").textContent=`${String(idx+1).padStart(2,"0")} / ${deck.length}`;$("question").textContent=q.text;$("bar").style.width=`${idx/deck.length*100}%`;updateTurn();
+}
+function updateTurn(){$("turnPrompt").textContent=`${names()[player]}，換你分享想法了。`;$("answer").placeholder=`${names()[player]} 的回答……`}
+$("submitAnswer").onclick=()=>{
+ const v=$("answer").value.trim();if(!v){$("answer").focus();return}answers[player]=v;
+ if(player===0){$("answerStep").classList.add("hidden");$("handoff").classList.remove("hidden");$("handoffText").innerHTML=`請把手機交給 <b>${escapeHtml(names()[1])}</b>。<br>第一位的答案會先保密。`}
+ else{revealAnswers()}
+};
+$("nextPlayer").onclick=()=>{player=1;$("answer").value="";$("handoff").classList.add("hidden");$("answerStep").classList.remove("hidden");updateTurn()};
+function revealAnswers(){
+ $("answerStep").classList.add("hidden");$("handoff").classList.add("hidden");$("reveal").classList.remove("hidden");
+ $("answerBoxes").innerHTML=names().map((n,i)=>`<div class="answerbox"><h3>${escapeHtml(n)}</h3><p>${escapeHtml(answers[i])}</p></div>`).join("");
+ session.rounds.push({question:deck[idx].text,category:deck[idx].cat,answers:[...answers]});
+ $("bar").style.width=`${(idx+1)/deck.length*100}%`;
+}
+$("nextQuestion").onclick=()=>{idx++;if(idx>=deck.length){finish()}else renderQuestion()};
+function finish(){const h=JSON.parse(localStorage.getItem("bu_history")||"[]");h.unshift(session);localStorage.setItem("bu_history",JSON.stringify(h.slice(0,20)));show("done")}
+$("quit").onclick=()=>{if(session.rounds.length){const h=JSON.parse(localStorage.getItem("bu_history")||"[]");h.unshift(session);localStorage.setItem("bu_history",JSON.stringify(h.slice(0,20)))}show("setup");loadHistory()};
+$("backHome").onclick=()=>{show("setup");loadHistory()};
+loadHistory();
+</script>
+</body>
+</html>
