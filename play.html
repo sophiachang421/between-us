@@ -9,128 +9,537 @@
 :root{--ink:#28251f;--muted:#777168;--paper:#fffaf2;--pink:#f6c8c5;--orange:#f5b66e;--yellow:#f5df8a;--green:#c9ddc7;--blue:#c9d9ee;--line:#e8dfd2;--shadow:0 12px 35px rgba(67,48,25,.09)}
 *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,"Noto Sans TC",sans-serif}
 button,input,select,textarea{font:inherit} button{cursor:pointer;border:0}
-.shell{width:min(760px,100%);margin:auto;padding:22px 18px 42px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
-.brand{font-size:18px;font-weight:850;letter-spacing:.04em}.brand span{color:#c77c70}.tiny{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.shell{width:min(820px,100%);margin:auto;padding:22px 18px 42px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.brand{font-size:18px;font-weight:850;letter-spacing:.04em}.brand span{color:#c77c70}.tiny{font-size:12px;color:var(--muted);letter-spacing:.06em}
 .pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;font-size:12px;color:var(--muted)}
 h1{font-size:clamp(32px,8vw,52px);line-height:1.08;letter-spacing:-.05em;margin:12px 0}
 .lead{color:var(--muted);line-height:1.7;margin:0 0 22px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
-.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:750}.field input,.field select,.answer{width:100%;border:1px solid var(--line);background:#fffdf9;border-radius:14px;padding:13px 14px;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.answer:focus{border-color:#d49b7e;box-shadow:0 0 0 3px #f7e6d9}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.category{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fff;text-align:left;min-height:72px}.category strong{display:block;font-size:14px}.category small{display:block;color:var(--muted);margin-top:4px}.category.active{border:2px solid #d48b76;background:#fff7f2;padding:12px}
-.primary{background:var(--ink);color:#fff;border-radius:999px;padding:14px 20px;font-weight:750;width:100%;margin-top:14px}.secondary{background:#f5eee4;color:var(--ink);border-radius:999px;padding:12px 16px;font-weight:700}.textbtn{background:transparent;color:var(--muted);padding:10px}
+.field{display:grid;gap:8px;margin:16px 0}.field label{font-size:13px;font-weight:750}
+.field input,.field select,.answer{width:100%;border:1px solid var(--line);background:#fffdf9;border-radius:14px;padding:13px 14px;outline:none;color:var(--ink)}
+.field input:focus,.field select:focus,.answer:focus{border-color:#d49b7e;box-shadow:0 0 0 3px #f7e6d9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.category{border:1px solid var(--line);border-radius:16px;padding:13px;background:#fff;text-align:left;min-height:76px;transition:transform .15s,border-color .15s,background .15s}
+.category strong{display:block;font-size:14px}.category small{display:block;color:var(--muted);margin-top:4px;line-height:1.35}
+.category.active{border:2px solid #d48b76;background:#fff7f2;padding:12px}
+.depth-row{display:flex;flex-wrap:wrap;gap:8px}
+.depth-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;transition:.15s}
+.depth-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.primary{background:var(--ink);color:#fff;border-radius:999px;padding:14px 20px;font-weight:750;width:100%;margin-top:14px;transition:transform .15s,opacity .15s}
+.primary:active{transform:scale(.99)}
+.secondary{background:#f5eee4;color:var(--ink);border-radius:999px;padding:12px 16px;font-weight:700}
+.textbtn{background:transparent;color:var(--muted);padding:10px}
 .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.progress{height:6px;background:#eee7dc;border-radius:9px;overflow:hidden;margin:16px 0 22px}.progress span{display:block;height:100%;background:#d48b76;width:0;transition:width .2s}
-.card{position:relative;overflow:hidden;border-radius:28px;padding:25px 22px;min-height:255px;background:var(--yellow);display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
-.card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(40,37,31,.12);border-radius:50%;right:-55px;top:-65px}.card .q{font-size:clamp(23px,5.5vw,34px);line-height:1.45;font-weight:800;letter-spacing:-.03em;position:relative;z-index:1;margin:26px 0}
-.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750;position:relative;z-index:1}
-.answer{min-height:112px;resize:vertical;line-height:1.6;margin-top:14px}
+.progress{height:6px;background:#eee7dc;border-radius:9px;overflow:hidden;margin:14px 0 18px}.progress span{display:block;height:100%;background:#d48b76;width:0;transition:width .25s}
+
+/* 抽卡牌列動畫 */
+.picker-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 14px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.picker-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.picker-actions{display:flex;gap:8px;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--line);background:#fffaf2;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+.mini-btn.hug{border-color:#e5a7a3;background:#fff2f1;color:#9e4742}
+.fan-strip{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:18px 8px 10px;overflow-x:auto;min-height:118px;scrollbar-width:thin}
+.mini-card{position:relative;flex:0 0 46px;height:74px;border-radius:10px;border:1.5px solid rgba(40,37,31,.16);background:linear-gradient(160deg,#fff7ea,#f4e4cf);box-shadow:0 6px 14px rgba(67,48,25,.1);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,opacity .25s;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 3px;font-size:9px;font-weight:800;color:rgba(40,37,31,.65)}
+.mini-card::before{content:"✳";font-size:12px;opacity:.45;margin-top:8px}
+.mini-card.hug-slot{background:linear-gradient(160deg,#ffe9e8,#f6c8c5);border-color:#d88b86;color:#9e4742}
+.mini-card.hug-slot::before{content:"🤗";opacity:1;font-size:13px}
+.mini-card:hover:not(.used):not(.locked){transform:translateY(-14px) scale(1.06);box-shadow:0 12px 20px rgba(67,48,25,.16);z-index:3}
+.mini-card.picked{transform:translateY(-22px) scale(1.12);border-color:#c77c70;box-shadow:0 16px 26px rgba(199,124,112,.3);z-index:5}
+.mini-card.used{opacity:.24;transform:translateY(6px) scale(.92);pointer-events:none;filter:grayscale(.7)}
+.mini-card.locked{opacity:.45;pointer-events:none}
+.mini-card.shuffling{animation:shuffleHop .45s ease-in-out infinite}
+@keyframes shuffleHop{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(var(--rot,4deg))}}
+
+/* 主卡片與翻牌動畫 */
+.stage{perspective:1200px}
+.card{position:relative;overflow:hidden;border-radius:28px;padding:24px 22px;min-height:265px;background:var(--yellow);display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);transform-style:preserve-3d;transition:background .35s ease}
+.card.draw-in{animation:cardPop .48s cubic-bezier(.2,1.15,.35,1) both}
+@keyframes cardPop{
+  0%{opacity:0;transform:translateY(28px) scale(.9) rotateX(18deg)}
+  65%{opacity:1;transform:translateY(-6px) scale(1.02) rotateX(-3deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}
+}
+.card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(40,37,31,.12);border-radius:50%;right:-55px;top:-65px}
+.card .q-wrap{position:relative;z-index:1;margin:20px 0}
+.card .q{font-size:clamp(22px,5vw,32px);line-height:1.45;font-weight:800;letter-spacing:-.03em;margin:0}
+.card .type-sub{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.58);font-size:11px;font-weight:750;color:var(--ink)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:750;position:relative;z-index:1}
+.stars{letter-spacing:.05em}
+
+.answer{min-height:108px;resize:vertical;line-height:1.6;margin-top:14px}
 .handoff{text-align:center;padding:34px 12px}.handoff .emoji{font-size:52px}.handoff h2{font-size:28px;margin:12px 0 8px}.handoff p{color:var(--muted);line-height:1.7}
 .answers{display:grid;gap:12px;margin-top:18px}.answerbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.answerbox h3{font-size:13px;margin:0 0 8px}.answerbox p{margin:0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .history{margin-top:24px}.history details{border-top:1px solid var(--line);padding:13px 0}.history summary{cursor:pointer;font-weight:750;font-size:14px}.history p{font-size:13px;color:var(--muted);line-height:1.6}
 .hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:22px;line-height:1.6}
-@media(min-width:640px){.shell{padding:34px 24px 60px}.panel{padding:30px}.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px){.shell{padding:34px 24px 60px}.panel{padding:30px}.grid{grid-template-columns:repeat(3,1fr)}#categories.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <main class="shell">
-  <header class="top"><div><div class="brand">BETWEEN <span>US.</span></div><div class="tiny">GET TO KNOW ME, AGAIN AND AGAIN.</div></div><div class="pill">A little closer, one question at a time</div></header>
+  <header class="top">
+    <div><div class="brand">BETWEEN <span>US.</span></div><div class="tiny">GET TO KNOW ME, AGAIN AND AGAIN.</div></div>
+    <div class="pill">99 Questions + HUG · No Repeats</div>
+  </header>
 
   <section id="setup">
     <div class="eyebrow">A TWO-PERSON QUESTION GAME</div>
     <h1>Let's talk<br>about us.</h1>
-    <p class="lead">放下手機裡的其他事，留一點時間給彼此。選一個分類，輪流回答同一道問題。</p>
+    <p class="lead">放下手機裡的其他事，留一點時間給彼此。選擇主題、聊天深度與抽卡方式，同一輪不會重複抽到同一張牌。</p>
     <div class="panel">
-      <div class="grid">
+      <div class="grid" style="grid-template-columns:1fr 1fr">
         <div class="field"><label for="p1">玩家 1</label><input id="p1" maxlength="12" value="我"></div>
         <div class="field"><label for="p2">玩家 2</label><input id="p2" maxlength="12" value="你"></div>
       </div>
-      <div class="field"><label>今天想聊什麼？</label>
+
+      <div class="field">
+        <label>今天想聊什麼？</label>
         <div class="grid" id="categories">
-          <button class="category active" data-cat="All"><strong>✨ 全部混合</strong><small>讓問題帶路</small></button>
-          <button class="category" data-cat="Share"><strong>🌷 Share</strong><small>分享日常與感受</small></button>
-          <button class="category" data-cat="Discover"><strong>🔎 Discover</strong><small>重新認識彼此</small></button>
-          <button class="category" data-cat="Us"><strong>💗 Us</strong><small>關於我們</small></button>
-          <button class="category" data-cat="Dream"><strong>☁️ Dream</strong><small>想像未來</small></button>
+          <button class="category active" data-cat="All"><strong>✨ 全部混合</strong><small>99 題完整題庫</small></button>
+          <button class="category" data-cat="KnowMe"><strong>🌱 認識我</strong><small>Know Me · 25 題</small></button>
+          <button class="category" data-cat="LoveLanguage"><strong>💌 愛的表達</strong><small>Love Language · 15 題</small></button>
+          <button class="category" data-cat="Us"><strong>💗 我們的關係</strong><small>Us · 31 題</small></button>
+          <button class="category" data-cat="DeepStories"><strong>🕯️ 深度故事</strong><small>Deep Stories · 17 題</small></button>
+          <button class="category" data-cat="FutureTogether"><strong>☁️ 一起的未來</strong><small>Future Together · 11 題</small></button>
         </div>
       </div>
-      <button class="primary" id="start">開始一場對話 →</button>
+
+      <div class="field">
+        <label>聊天深度（抽卡前選擇星級）</label>
+        <div class="depth-row" id="depthFilter">
+          <button type="button" class="depth-btn active" data-stars="0">全部星級</button>
+          <button type="button" class="depth-btn" data-stars="1">★ 1 星</button>
+          <button type="button" class="depth-btn" data-stars="2">★★ 2 星</button>
+          <button type="button" class="depth-btn" data-stars="3">★★★ 3 星</button>
+          <button type="button" class="depth-btn" data-stars="4">★★★★ 4 星</button>
+        </div>
+      </div>
+
+      <button class="primary" id="start">展開抽卡牌列 →</button>
     </div>
     <div class="history" id="history"></div>
   </section>
 
   <section id="game" class="hidden">
-    <div class="top"><div><div class="eyebrow" id="roundLabel">ROUND 1</div><div class="tiny" id="categoryLabel">SHARE</div></div><button class="textbtn" id="quit">結束本場</button></div>
+    <div class="top">
+      <div>
+        <div class="eyebrow" id="roundLabel">ROUND 1</div>
+        <div class="tiny" id="categoryLabel">ALL · 剩餘未抽 99 張</div>
+      </div>
+      <button class="textbtn" id="quit">結束本場</button>
+    </div>
     <div class="progress"><span id="bar"></span></div>
-    <div class="card" id="questionCard"><div class="meta"><span id="catTag">SHARE</span><span id="count">01 / 12</span></div><div class="q" id="question"></div><div class="meta"><span>BETWEEN US</span><span>✳</span></div></div>
-    <div id="answerStep">
+
+    <div class="picker-box">
+      <div class="picker-head">
+        <div class="tiny" id="pickerHint">點擊下方排隊的卡片隨機抽出，或按「隨機抽一張」</div>
+        <div class="picker-actions">
+          <button type="button" class="mini-btn" id="shuffleDeck">🔀 洗牌</button>
+          <button type="button" class="mini-btn" id="randomPick">🎲 隨機抽一張</button>
+          <button type="button" class="mini-btn hug" id="drawHug">🤗 HUG 卡</button>
+        </div>
+      </div>
+      <div class="fan-strip" id="fanStrip"></div>
+    </div>
+
+    <div class="stage">
+      <div class="card" id="questionCard">
+        <div class="meta">
+          <span id="catTag">READY</span>
+          <span id="count">00 / 00</span>
+        </div>
+        <div class="q-wrap">
+          <p class="q" id="question">請從上方牌列點選一張卡片，或按「隨機抽一張」開始。</p>
+          <span class="type-sub" id="typeBadge">今天想聊什麼：等待抽卡</span>
+        </div>
+        <div class="meta">
+          <span id="cardIdTag">BETWEEN US</span>
+          <span class="stars" id="starTag">✳</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="answerStep" class="hidden">
       <p class="lead" id="turnPrompt"></p>
       <textarea class="answer" id="answer" maxlength="1000" placeholder="寫下你的想法……"></textarea>
       <button class="primary" id="submitAnswer">送出回答</button>
     </div>
+
     <div id="handoff" class="panel handoff hidden">
       <div class="emoji">🤫</div><h2>換另一位回答囉</h2><p id="handoffText">請把手機交給另一位玩家。<br>上一位的答案會先保密。</p>
       <button class="primary" id="nextPlayer">交給另一位 →</button>
     </div>
+
     <div id="reveal" class="hidden">
       <div class="eyebrow" style="margin-top:20px">YOUR ANSWERS, TOGETHER</div><h2 style="font-size:25px;margin:8px 0">謝謝你們分享。💗</h2>
       <div class="answers" id="answerBoxes"></div>
-      <button class="primary" id="nextQuestion">下一題 →</button>
+      <button class="primary" id="nextQuestion">抽下一張牌 →</button>
+    </div>
+
+    <div id="hugPanel" class="panel handoff hidden" style="margin-top:16px">
+      <div class="emoji">🤗</div>
+      <h2>HUG 真的很想要抱抱</h2>
+      <p>放下手機，給彼此一個沒有附帶條件、至少 10 秒鐘的擁抱。<br>（HUG 卡不計入本輪題目額度，也不會影響抽牌進度）</p>
+      <button class="primary" id="closeHug">抱完囉，繼續抽卡</button>
     </div>
   </section>
+
   <section id="done" class="hidden panel" style="text-align:center">
-    <div style="font-size:48px">💌</div><div class="eyebrow">SESSION COMPLETE</div><h1>Thanks for<br>being here.</h1><p class="lead">每一次分享，都讓彼此多靠近一點。</p><button class="primary" id="backHome">回到首頁</button>
+    <div style="font-size:48px">💌</div><div class="eyebrow">SESSION COMPLETE</div><h1>Thanks for<br>being here.</h1><p class="lead">這一輪的題目都抽完囉！每一次分享，都讓彼此多靠近一點。</p><button class="primary" id="backHome">回到首頁</button>
   </section>
-  <p class="foot">Your little space to connect. Answers are saved only in this browser on this device.<br>Between Us · First playable prototype</p>
+  <p class="foot">Your little space to connect. Answers are saved only in this browser on this device.<br>Between Us · 99 Question Bank + HUG</p>
 </main>
+
 <script>
-const QUESTIONS = [
- {id:"S01",cat:"Share",text:"最近有哪一個很小的瞬間，讓你覺得今天其實還不錯？"},
- {id:"S02",cat:"Share",text:"當你累了一整天，你最希望另一半怎麼陪伴你？"},
- {id:"S03",cat:"Share",text:"有什麼事情是你最近很想分享，卻還沒找到機會說的？"},
- {id:"D01",cat:"Discover",text:"有哪個關於你的特質，是別人通常需要相處久一點才會發現的？"},
- {id:"D02",cat:"Discover",text:"如果可以重新學會一件事，你最想學什麼？為什麼？"},
- {id:"D03",cat:"Discover",text:"什麼樣的時刻最容易讓你感到自在、做自己？"},
- {id:"U01",cat:"Us",text:"你覺得我們一起做過最有「我們風格」的一件事是什麼？"},
- {id:"U02",cat:"Us",text:"在我們的相處裡，有哪個小習慣是你特別喜歡的？"},
- {id:"U03",cat:"Us",text:"當我們意見不同時，怎麼做會讓你感覺自己有被理解？"},
- {id:"R01",cat:"Dream",text:"如果未來能一起安排一段完全不用趕行程的旅行，你想去哪裡、怎麼度過？"},
- {id:"R02",cat:"Dream",text:"想像理想中的平凡週末，你希望我們會怎麼過？"},
- {id:"R03",cat:"Dream",text:"未來一年，你有什麼小小的期待，希望我們可以一起完成？"}
+const CAT_META = {
+  All: { label: "全部混合", en: "ALL", color: "var(--yellow)" },
+  KnowMe: { label: "認識我", en: "KNOW ME", color: "var(--green)" },
+  LoveLanguage: { label: "愛的表達", en: "LOVE LANGUAGE", color: "var(--pink)" },
+  Us: { label: "我們的關係", en: "US", color: "var(--yellow)" },
+  DeepStories: { label: "深度故事", en: "DEEP STORIES", color: "var(--blue)" },
+  FutureTogether: { label: "一起的未來", en: "FUTURE TOGETHER", color: "var(--orange)" }
+};
+
+const HUG_CARD = {
+  id: "BU-FN",
+  raw: "HUG 真的很想要抱抱",
+  text: "HUG 真的很想要抱抱",
+  cat: "LoveLanguage",
+  stars: 1,
+  type: "特殊功能卡",
+  enabled: true,
+  isHug: true
+};
+
+// 正式題庫：99 張原始問題卡（保留原意並修正不順語句）
+const QUESTION_BANK = [
+  {id:"BU-001",raw:"現在的你，有沒有因為我而有哪些不同",text:"現在的你，有沒有因為我而有哪些不同？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-002",raw:"你最擅長的事，以及希望我擅長的事是什麼",text:"你最擅長什麼事？又希望我擅長什麼事？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-003",raw:"最常聽到的讚美，和最喜歡聽到的讚美是哪些",text:"你最常聽到的讚美是什麼？最喜歡聽到的讚美又是哪些？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-004",raw:"買給自己最有價值的東西，或送過別人最有價值的東西是什麼",text:"你買給自己最有價值的東西，或送過別人最有價值的東西是什麼？",cat:"KnowMe",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-005",raw:"回想你在上次的休假日裡，做了哪些事情",text:"回想你上次的休假日，做了哪些事情？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-006",raw:"有沒有小時候的秘密基地，或是現在最能讓你感到放鬆的地方是哪裡",text:"你小時候有秘密基地嗎？現在最能讓你感到放鬆的地方是哪裡？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-007",raw:"覺得自己是浪漫的人嗎",text:"你覺得自己是浪漫的人嗎？",cat:"LoveLanguage",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-008",raw:"你認為人生就該及時行樂，還是應該先苦後甘",text:"你認為人生應該及時行樂，還是先苦後甘？",cat:"FutureTogether",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-009",raw:"你最新養成的習慣是什麼",text:"你最近養成了什麼新習慣？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-010",raw:"除了睡覺，最近花你最多時間做的那件事情是什麼",text:"除了睡覺之外，最近花你最多時間的一件事是什麼？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-011",raw:"有沒有哪一個專長，是別人都說看不出來你會的",text:"你有什麼專長，是別人都說看不出來你會的？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-012",raw:"試著在兩分鐘內，描述自己平常的一天",text:"試著在兩分鐘內，描述你平常的一天。",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-013",raw:"請直覺說出三個(或更多)對方的優點",text:"請直覺說出三個（或更多）對方的優點。",cat:"Us",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-014",raw:"我曾經說過什麼話，讓你印象最深刻",text:"我曾經說過什麼話，讓你印象最深刻？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-015",raw:"試著用一句話，形容我們目前的關係",text:"試著用一句話，形容我們目前的關係。",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-016",raw:"上次我們稱讚對方，是因為發生什麼事情",text:"上次我們稱讚對方，是因為發生了什麼事？",cat:"Us",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-017",raw:"上次的約會，你還記得哪些或是最喜歡哪一個部分",text:"上次的約會，你還記得哪些細節？最喜歡哪一部分？",cat:"Us",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-018",raw:"你會想要如何慶祝彼此的生日或安排節日",text:"你會想怎麼慶祝彼此的生日，或安排重要節日？",cat:"Us",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-019",raw:"每次你只要____，就會讓我心跳很厲害",text:"每次你只要____，就會讓我心跳很快。",cat:"LoveLanguage",stars:2,type:"填空題",enabled:true},
+  {id:"BU-020",raw:"我身上有什麼特質是與你不同，而你非常喜歡的",text:"我身上有什麼特質跟你不同，但你非常喜歡？",cat:"LoveLanguage",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-021",raw:"通常____的人，對我來說很有魅力",text:"通常____的人，對我來說很有魅力。",cat:"LoveLanguage",stars:1,type:"填空題",enabled:true},
+  {id:"BU-022",raw:"覺得自己是小氣還是大方的人，為什麼",text:"你覺得自己是小氣還是大方的人？為什麼？",cat:"KnowMe",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-023",raw:"你比較喜歡我寫情書、傳簡訊，還是當面說愛你",text:"你比較喜歡我寫情書、傳訊息，還是當面說愛你？",cat:"LoveLanguage",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-024",raw:"哪些時候會讓你特別想起我",text:"哪些時候會讓你特別想起我？",cat:"LoveLanguage",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-025",raw:"現在最想聽到我對你說哪兩句話",text:"你現在最想聽到我對你說哪兩句話？",cat:"LoveLanguage",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-026",raw:"如果只能用三句話向陌生人介紹「你眼中的我」，你會怎麼說",text:"如果只能用三句話向陌生人介紹「你眼中的我」，你會怎麼說？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-027",raw:"你做過最勇敢的一件事是什麼",text:"你做過最勇敢的一件事是什麼？",cat:"KnowMe",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-028",raw:"你做過最瘋狂的一件事是什麼",text:"你做過最瘋狂的一件事是什麼？",cat:"KnowMe",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-029",raw:"最近最讓你有成就感的一件事",text:"最近最讓你有成就感的一件事是什麼？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-030",raw:"最近想要一起成功解鎖的目標有哪些",text:"我們最近想一起解鎖哪些目標？",cat:"FutureTogether",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-031",raw:"最近讓你最開心和最不開心的事是什麼",text:"最近讓你最開心、以及最不開心的事分別是什麼？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-032",raw:"主動求和或道歉對你來說容易嗎？為什麼",text:"主動求和或道歉對你來說容易嗎？為什麼？",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-033",raw:"今天的我，有成功把愛意傳遞給你嗎",text:"今天的我，有成功把愛意傳遞給你嗎？",cat:"LoveLanguage",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-034",raw:"我們在一起之後，你有變得更喜歡自己嗎",text:"我們在一起之後，你有變得更喜歡自己嗎？",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-035",raw:"從哪些事可以發現我們真的很像，還是非常不一樣",text:"從哪些事可以發現我們真的很像，還是其實很不一樣？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-036",raw:"你認為經營一段關係，最必要的事是什麼",text:"你認為經營一段關係，最必要的事是什麼？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-037",raw:"有沒有哪個時候，會讓你特別覺得自己在遷就對方",text:"有沒有哪個時刻，會讓你特別覺得自己在遷就對方？",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-038",raw:"上次為對方精心準備的禮物或活動，反應是否如你預期",text:"上次為對方精心準備的禮物或活動，對方的反應符合你的預期嗎？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-039",raw:"有沒有我做過的哪些事，讓你感到被愛、被支持",text:"有沒有我做過的哪些事，讓你感到被愛、被支持？",cat:"LoveLanguage",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-040",raw:"你記得上次我們深聊是什麼時候嗎？聊了哪些事情",text:"你記得上次我們深聊是什麼時候嗎？當時聊了哪些事？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-041",raw:"當初讓你決定和我在一起的點，和現在最喜歡我的哪一點",text:"當初讓你決定和我在一起的點是什麼？現在最喜歡我的又是哪一點？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-042",raw:"我們之間，有什麼是你在意很多次但沒有被正視的事情",text:"我們之間，有沒有什麼事你在意很多次卻還沒被正視？",cat:"Us",stars:4,type:"一般問題",enabled:true},
+  {id:"BU-043",raw:"有沒有哪些舉動或表達，能讓你覺得我很重視這份感情",text:"有沒有哪些舉動或表達，能讓你覺得我很重視這段感情？",cat:"LoveLanguage",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-044",raw:"通常你還是我，會比較堅持自己的選擇",text:"通常是我還是你，會比較堅持自己的選擇？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-045",raw:"你覺得誰的事業心比較重？會介意對方把工作帶回家嗎",text:"你覺得誰的事業心比較重？會介意對方把工作帶回家嗎？",cat:"FutureTogether",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-046",raw:"家人給你的意見，通常是僅供參考，還是屬於不可抗力",text:"家人給你的意見，通常是僅供參考，還是屬於不可抗力？",cat:"DeepStories",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-047",raw:"你最喜歡我的哪一個朋友？為什麼",text:"你最喜歡我的哪一位朋友？為什麼？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-048",raw:"你有沒有最感激的一位朋友，或最難忘的一段友誼",text:"你有沒有最感激的一位朋友，或最難忘的一段友誼？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-049",raw:"你曾經毫無保留地愛過誰，或不計代價地投入什麼事物嗎",text:"你曾經毫無保留地愛過誰，或不計代價投入過什麼事嗎？",cat:"DeepStories",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-050",raw:"對於彼此的原生家庭，我們都找到適合的相處模式了嗎",text:"對於彼此的原生家庭，我們找到適合的相處模式了嗎？",cat:"DeepStories",stars:4,type:"一般問題",enabled:true},
+  {id:"BU-051",raw:"你和父母吃飯時，通常會聊哪些話題呢",text:"你和父母吃飯時，通常會聊哪些話題？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-052",raw:"我能分享更多過去的事，讓你更了解我的家人嗎",text:"如果我分享更多過去的事，你想更了解我的家人嗎？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-053",raw:"最近有認識新朋友嗎？為什麼會成為朋友",text:"最近有認識新朋友嗎？為什麼會成為朋友？",cat:"DeepStories",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-054",raw:"在很久沒聯絡的名單中，你最想聯絡誰",text:"在很久沒聯絡的名單中，你最想聯絡誰？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-055",raw:"你的社群軟體都封鎖了誰？為什麼",text:"你的社群軟體封鎖了誰？為什麼？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-056",raw:"如果我不小心忘了我們的紀念日，你會難過嗎",text:"如果我不小心忘了我們的紀念日，你會難過嗎？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-057",raw:"我要去參加親友聚餐時，你會希望一起出席嗎",text:"我去參加親友聚餐時，你會希望一起出席嗎？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-058",raw:"你會避免跟親友有金錢往來嗎？為什麼",text:"你會避免跟親友有金錢往來嗎？為什麼？",cat:"DeepStories",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-059",raw:"你覺得吃飯或共用的東西，「由誰付錢」會是我們之間的問題嗎",text:"吃飯或共用物品「由誰付錢」，會成為我們之間的問題嗎？",cat:"DeepStories",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-060",raw:"最近，最讓你滿意和後悔的消費分別是什麼",text:"最近最讓你滿意、以及最後悔的消費分別是什麼？",cat:"KnowMe",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-061",raw:"你認為未來我們各自的夢想，會影響我們之間的關係嗎",text:"你認為未來我們各自的夢想，會影響彼此的關係嗎？",cat:"FutureTogether",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-062",raw:"最近一次，意識到自己成長或變老是什麼時候",text:"最近一次意識到自己成長或變老，是什麼時候？",cat:"KnowMe",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-063",raw:"對於同居，你會不會期待或擔心哪個部分",text:"對於同居，你會期待或擔心哪一部分？",cat:"FutureTogether",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-064",raw:"若要邁向婚姻，你覺得求婚是必須的嗎？會希望是誰主動？會想在大家面前發生嗎",text:"若要邁向婚姻，你覺得求婚是必須的嗎？希望誰主動？想在眾人面前發生嗎？",cat:"FutureTogether",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-065",raw:"你認為我們目前最大的共通點或共識是什麼",text:"你認為我們目前最大的共通點或共識是什麼？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-066",raw:"我們現在可以一起做哪件事，會讓你覺得很有戀愛的感覺",text:"我們現在可以一起做哪件事，會讓你覺得很有戀愛的感覺？",cat:"LoveLanguage",stars:1,type:"一般問題",enabled:true},
+  {id:"BU-067",raw:"我們在一起之後，你有開心做自己嗎",text:"我們在一起之後，你有辦法開心地做自己嗎？",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-068",raw:"試著說出一件，最希望對方別再做的事",text:"試著說出一件，你最希望對方別再做的事。",cat:"Us",stars:4,type:"一般問題",enabled:true},
+  {id:"BU-069",raw:"覺得對方是「三分鐘熱度」的人嗎？為什麼",text:"你覺得對方是「三分鐘熱度」的人嗎？為什麼？",cat:"KnowMe",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-070",raw:"有沒有你為我做的哪些事情，總是被我視為理所當然",text:"有沒有哪些你為我做的事，總是被我視為理所當然？",cat:"LoveLanguage",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-071",raw:"你認為「在一起」就是要「常常在一起」嗎",text:"你認為「在一起」就一定要「常常在一起」嗎？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-072",raw:"在你需要我但找不到我的時候，你會怎麼做",text:"在你需要我但找不到我的時候，你會怎麼做？",cat:"LoveLanguage",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-073",raw:"我們用來解決衝突或結束冷戰的方式，你最喜歡哪一種",text:"我們解決衝突或結束冷戰的方式中，你最喜歡哪一種？",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-074",raw:"有沒有哪次的決定，讓你覺得我沒有參考或尊重你的意見",text:"有沒有哪次決定，讓你覺得我沒有參考或尊重你的意見？",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-075",raw:"試舉兩個我讓你最看不下去的生活習慣",text:"試舉兩個我讓你最看不下去的生活習慣。",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-076",raw:"最近一起大笑的原因，以及上次為對方準備驚喜是什麼時候",text:"我們最近一起大笑的原因是什麼？上次為對方準備驚喜又是什麼時候？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-077",raw:"東西能用就好嗎？對於生活質感，我們看法相同嗎",text:"東西能用就好嗎？對於生活質感，我們的看法相同嗎？",cat:"FutureTogether",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-078",raw:"你覺得我們需要共同帳戶一起儲蓄理財嗎",text:"你覺得我們需要共同帳戶，一起儲蓄理財嗎？",cat:"FutureTogether",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-079",raw:"小時候會常覺得孤單，或是很常哭嗎",text:"你小時候會常覺得孤單，或很常哭嗎？",cat:"KnowMe",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-080",raw:"你會做惡夢嗎？會害怕什麼樣的夢境",text:"你會做惡夢嗎？會害怕什麼樣的夢境？",cat:"KnowMe",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-081",raw:"跟家人或朋友一起相處時候的我，和平常的我有沒有哪些不同",text:"跟家人或朋友相處時的我，和平常的我有哪些不同？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-082",raw:"成長路上，家人做過什麼讓你最感動和最痛苦的事",text:"成長路上，家人做過最讓你感動、以及最痛苦的事分別是什麼？",cat:"DeepStories",stars:4,type:"一般問題",enabled:true},
+  {id:"BU-083",raw:"關於我的原生家庭，有沒有哪個人或哪件事，讓你留下特別的印象",text:"關於我的原生家庭，有沒有哪個人或哪件事讓你留下特別印象？",cat:"DeepStories",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-084",raw:"你父母最常責備你的話是什麼，為什麼他們會這樣說",text:"你父母最常責備你的話是什麼？為什麼他們會這樣說？",cat:"DeepStories",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-085",raw:"你最不喜歡現在自己的哪一點",text:"你最不喜歡現在自己的哪一點？",cat:"KnowMe",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-086",raw:"目前人生中遇過的最低潮是什麼時候？發生了什麼事",text:"你人生中遇過的最低潮是什麼時候？發生了什麼事？",cat:"KnowMe",stars:4,type:"一般問題",enabled:true},
+  {id:"BU-087",raw:"有沒有你絕對無法接受的相處模式，最不喜歡的「關係範本」",text:"有沒有你絕對無法接受的相處模式，或最不喜歡的「關係範本」？",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-088",raw:"有沒有最讓你後悔說出口的一句話",text:"有沒有最讓你後悔說出口的一句話？",cat:"KnowMe",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-089",raw:"有什麼事情是你很努力要喜歡或接納，但還是做不到的",text:"有沒有什麼事是你很努力想喜歡或接納，卻還是做不到的？",cat:"KnowMe",stars:4,type:"一般問題",enabled:true},
+  {id:"BU-090",raw:"詳細分享一件你還沒和我說過的糗事吧",text:"詳細分享一件你還沒跟我說過的糗事吧！",cat:"KnowMe",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-091",raw:"你認為目前生活裡有哪些問題，會因為你有足夠的錢而被解決",text:"你認為目前生活裡有哪些問題，會因為有足夠的錢而被解決？",cat:"FutureTogether",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-092",raw:"你認為我身上最受到社會認同的特質或能力是什麼",text:"你認為我身上最受社會認同的特質或能力是什麼？",cat:"Us",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-093",raw:"你滿意我們現在的關係嗎",text:"你滿意我們現在的關係嗎？",cat:"Us",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-094",raw:"哪些時候我會特別讓你感到信任、有安全感",text:"哪些時候我會特別讓你感到信任、有安全感？",cat:"LoveLanguage",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-095",raw:"近期你最想學會的一件事，或你認為自己早該學會的事是什麼",text:"近期你最想學會的一件事，或你認為自己早該學會的事是什麼？",cat:"KnowMe",stars:2,type:"一般問題",enabled:true},
+  {id:"BU-096",raw:"你現在最大的恐懼，或容易擔心的事情是什麼",text:"你現在最大的恐懼，或容易擔心的事情是什麼？",cat:"KnowMe",stars:4,type:"一般問題",enabled:true},
+  {id:"BU-097",raw:"對於未來的規劃，我們現在有一致的想法嗎",text:"對於未來的規劃，我們現在有一致的想法嗎？",cat:"FutureTogether",stars:3,type:"一般問題",enabled:true},
+  {id:"BU-098",raw:"婚姻對你來說，是延續一段關係的最佳選項嗎",text:"婚姻對你來說，是延續一段關係的最佳選項嗎？",cat:"FutureTogether",stars:4,type:"一般問題",enabled:true},
+  {id:"BU-099",raw:"我現在可以為你做什麼事，會對目前的你很有幫助",text:"我現在可以為你做什麼事，會對目前的你最有幫助？",cat:"LoveLanguage",stars:2,type:"一般問題",enabled:true}
 ];
+
 const $=id=>document.getElementById(id);
-let selected="All",deck=[],idx=0,player=0,answers=["",""],session=null;
+let selectedCat="All", selectedStars=0;
+let pool=[], usedIds=new Set(), currentCard=null, cardLocked=false;
+let player=0, answers=["",""], session=null;
+
 const names=()=>[$("p1").value.trim()||"玩家 1",$("p2").value.trim()||"玩家 2"];
 function show(id){["setup","game","done"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function shuffle(a){const arr=[...a];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
 function loadHistory(){
  const h=JSON.parse(localStorage.getItem("bu_history")||"[]");
- $("history").innerHTML=h.length?'<div class="eyebrow" style="margin-bottom:8px">PAST CONVERSATIONS</div>'+h.slice(0,8).map(s=>`<details><summary>${escapeHtml(s.names.join(" & "))} · ${new Date(s.date).toLocaleDateString("zh-TW")} · ${s.rounds.length} 題</summary>${s.rounds.map(r=>`<p><b>${escapeHtml(r.question)}</b><br>${escapeHtml(r.answers[0]||"（未回答）")}<br>${escapeHtml(r.answers[1]||"（未回答）")}</p>`).join("")}</details>`).join(""):'';
+ $("history").innerHTML=h.length?'<div class="eyebrow" style="margin-bottom:8px">PAST CONVERSATIONS</div>'+h.slice(0,8).map(s=>`<details><summary>${escapeHtml(s.names.join(" & "))} · ${new Date(s.date).toLocaleDateString("zh-TW")} · ${s.rounds.length} 題</summary>${s.rounds.map(r=>`<p><b>${escapeHtml(r.id?r.id+" · ":"")}${escapeHtml(r.question)}</b><br>${escapeHtml(r.answers[0]||"（未回答）")}<br>${escapeHtml(r.answers[1]||"（未回答）")}</p>`).join("")}</details>`).join(""):'';
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;selected=b.dataset.cat;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b))});
-$("start").onclick=()=>{deck=shuffle(QUESTIONS.filter(q=>selected==="All"||q.cat===selected));idx=0;player=0;session={date:new Date().toISOString(),names:names(),rounds:[]};show("game");renderQuestion()};
-function renderQuestion(){
- answers=["",""];player=0;$("answer").value="";$("answerStep").classList.remove("hidden");$("handoff").classList.add("hidden");$("reveal").classList.add("hidden");
- const q=deck[idx];$("roundLabel").textContent=`ROUND ${idx+1}`;$("categoryLabel").textContent=q.cat.toUpperCase();$("catTag").textContent=q.cat.toUpperCase();$("count").textContent=`${String(idx+1).padStart(2,"0")} / ${deck.length}`;$("question").textContent=q.text;$("bar").style.width=`${idx/deck.length*100}%`;updateTurn();
-}
-function updateTurn(){$("turnPrompt").textContent=`${names()[player]}，換你分享想法了。`;$("answer").placeholder=`${names()[player]} 的回答……`}
-$("submitAnswer").onclick=()=>{
- const v=$("answer").value.trim();if(!v){$("answer").focus();return}answers[player]=v;
- if(player===0){$("answerStep").classList.add("hidden");$("handoff").classList.remove("hidden");$("handoffText").innerHTML=`請把手機交給 <b>${escapeHtml(names()[1])}</b>。<br>第一位的答案會先保密。`}
- else{revealAnswers()}
+
+$("categories").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-cat]");if(!b)return;
+  selectedCat=b.dataset.cat;
+  document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));
+});
+
+$("depthFilter").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-stars]");if(!b)return;
+  selectedStars=Number(b.dataset.stars);
+  document.querySelectorAll(".depth-btn").forEach(x=>x.classList.toggle("active",x===b));
+});
+
+$("start").onclick=()=>{
+  const filtered=QUESTION_BANK.filter(q=>q.enabled && (selectedCat==="All"||q.cat===selectedCat) && (selectedStars===0||q.stars===selectedStars));
+  if(!filtered.length){alert("這個分類與星級組合目前沒有題目，請換個條件再試一次！");return;}
+  pool=shuffle(filtered);
+  usedIds=new Set();
+  currentCard=null;
+  cardLocked=false;
+  session={date:new Date().toISOString(),names:names(),rounds:[]};
+  show("game");
+  resetTurnUI();
+  renderFanStrip();
+  updateHeader();
 };
-$("nextPlayer").onclick=()=>{player=1;$("answer").value="";$("handoff").classList.add("hidden");$("answerStep").classList.remove("hidden");updateTurn()};
-function revealAnswers(){
- $("answerStep").classList.add("hidden");$("handoff").classList.add("hidden");$("reveal").classList.remove("hidden");
- $("answerBoxes").innerHTML=names().map((n,i)=>`<div class="answerbox"><h3>${escapeHtml(n)}</h3><p>${escapeHtml(answers[i])}</p></div>`).join("");
- session.rounds.push({question:deck[idx].text,category:deck[idx].cat,answers:[...answers]});
- $("bar").style.width=`${(idx+1)/deck.length*100}%`;
+
+function resetTurnUI(){
+  answers=["",""];player=0;$("answer").value="";
+  $("answerStep").classList.add("hidden");
+  $("handoff").classList.add("hidden");
+  $("reveal").classList.add("hidden");
+  $("hugPanel").classList.add("hidden");
 }
-$("nextQuestion").onclick=()=>{idx++;if(idx>=deck.length){finish()}else renderQuestion()};
-function finish(){const h=JSON.parse(localStorage.getItem("bu_history")||"[]");h.unshift(session);localStorage.setItem("bu_history",JSON.stringify(h.slice(0,20)));show("done")}
-$("quit").onclick=()=>{if(session.rounds.length){const h=JSON.parse(localStorage.getItem("bu_history")||"[]");h.unshift(session);localStorage.setItem("bu_history",JSON.stringify(h.slice(0,20)))}show("setup");loadHistory()};
-$("backHome").onclick=()=>{show("setup");loadHistory()};
+
+function updateHeader(){
+  const total=pool.length, used=usedIds.size, remaining=total-used;
+  const catInfo=CAT_META[selectedCat];
+  const starText=selectedStars?` · ${selectedStars}★`:"";
+  $("roundLabel").textContent=`ROUND ${Math.min(used+(currentCard?1:0),total)}`;
+  $("categoryLabel").textContent=`${catInfo.label}${starText} · 剩餘未抽 ${remaining} 張`;
+  $("count").textContent=`${String(used).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
+  $("bar").style.width=`${total?(used/total)*100:0}%`;
+  $("pickerHint").textContent=cardLocked
+    ? "請先完成本題雙人回答，再抽下一張卡片"
+    : remaining>0
+      ? "點擊下方排隊的卡片隨機抽出（同輪不重複）"
+      : "本輪所有卡片都抽完囉！";
+}
+
+function renderFanStrip(highlightId=null){
+  const strip=$("fanStrip");
+  strip.innerHTML=pool.map((q,i)=>{
+    const isUsed=usedIds.has(q.id);
+    const isPicked=highlightId===q.id;
+    const rot=((i%5)-2)*3;
+    return `<button type="button" class="mini-card ${isUsed?"used":""} ${isPicked?"picked":""} ${cardLocked?"locked":""}" data-idx="${i}" style="--rot:${rot}deg" title="${isUsed?"已抽過":"點擊抽卡"}"><span>#${q.id.slice(-3)}</span></button>`;
+  }).join("");
+}
+
+function pickCardAtIndex(idx){
+  if(cardLocked)return;
+  const q=pool[idx];
+  if(!q || usedIds.has(q.id))return;
+
+  usedIds.add(q.id);
+  currentCard=q;
+  cardLocked=true;
+  renderFanStrip(q.id);
+  updateHeader();
+
+  const catInfo=CAT_META[q.cat];
+  const card=$("questionCard");
+  card.style.background=catInfo.color;
+  card.classList.remove("draw-in");
+  void card.offsetWidth;
+  card.classList.add("draw-in");
+
+  $("catTag").textContent=catInfo.en;
+  $("question").textContent=q.text;
+  $("typeBadge").textContent=`今天想聊什麼：${catInfo.label}（${q.type}）`;
+  $("cardIdTag").textContent=q.id;
+  $("starTag").textContent="★".repeat(q.stars)+"☆".repeat(4-q.stars);
+
+  player=0;answers=["",""];$("answer").value="";
+  $("handoff").classList.add("hidden");
+  $("reveal").classList.add("hidden");
+  $("hugPanel").classList.add("hidden");
+  $("answerStep").classList.remove("hidden");
+  updateTurn();
+}
+
+$("fanStrip").addEventListener("click",e=>{
+  const btn=e.target.closest(".mini-card");
+  if(!btn)return;
+  pickCardAtIndex(Number(btn.dataset.idx));
+});
+
+$("shuffleDeck").onclick=()=>{
+  if(cardLocked)return;
+  const cards=[...document.querySelectorAll(".mini-card:not(.used)")];
+  cards.forEach(c=>c.classList.add("shuffling"));
+  setTimeout(()=>{
+    const remaining=pool.filter(q=>!usedIds.has(q.id));
+    const used=pool.filter(q=>usedIds.has(q.id));
+    pool=[...shuffle(remaining),...used];
+    renderFanStrip();
+  },360);
+};
+
+$("randomPick").onclick=()=>{
+  if(cardLocked)return;
+  const availableIndices=pool.map((q,i)=>usedIds.has(q.id)?-1:i).filter(i=>i>=0);
+  if(!availableIndices.length){show("done");return;}
+  const chosen=availableIndices[Math.floor(Math.random()*availableIndices.length)];
+  const cards=[...document.querySelectorAll(".mini-card:not(.used)")];
+  cards.forEach(c=>c.classList.add("shuffling"));
+  setTimeout(()=>pickCardAtIndex(chosen),340);
+};
+
+$("drawHug").onclick=()=>{
+  const card=$("questionCard");
+  card.style.background="var(--pink)";
+  card.classList.remove("draw-in");
+  void card.offsetWidth;
+  card.classList.add("draw-in");
+  $("catTag").textContent="SPECIAL · HUG";
+  $("question").textContent=HUG_CARD.text;
+  $("typeBadge").textContent="今天想聊什麼：愛的表達（特殊功能卡）";
+  $("cardIdTag").textContent=HUG_CARD.id;
+  $("starTag").textContent="🤗";
+  $("answerStep").classList.add("hidden");
+  $("handoff").classList.add("hidden");
+  $("reveal").classList.add("hidden");
+  $("hugPanel").classList.remove("hidden");
+};
+
+$("closeHug").onclick=()=>{
+  $("hugPanel").classList.add("hidden");
+  if(currentCard){
+    const catInfo=CAT_META[currentCard.cat];
+    $("questionCard").style.background=catInfo.color;
+    $("catTag").textContent=catInfo.en;
+    $("question").textContent=currentCard.text;
+    $("typeBadge").textContent=`今天想聊什麼：${catInfo.label}（${currentCard.type}）`;
+    $("cardIdTag").textContent=currentCard.id;
+    $("starTag").textContent="★".repeat(currentCard.stars)+"☆".repeat(4-currentCard.stars);
+    $("answerStep").classList.remove("hidden");
+  }
+};
+
+function updateTurn(){
+  $("turnPrompt").textContent=`${names()[player]}，換你分享想法了。`;
+  $("answer").placeholder=`${names()[player]} 的回答……`;
+}
+
+$("submitAnswer").onclick=()=>{
+  const v=$("answer").value.trim();if(!v){$("answer").focus();return}
+  answers[player]=v;
+  if(player===0){
+    $("answerStep").classList.add("hidden");
+    $("handoff").classList.remove("hidden");
+    $("handoffText").innerHTML=`請把手機交給 <b>${escapeHtml(names()[1])}</b>。<br>第一位的答案會先保密。`;
+  }else{
+    revealAnswers();
+  }
+};
+
+$("nextPlayer").onclick=()=>{
+  player=1;$("answer").value="";
+  $("handoff").classList.add("hidden");
+  $("answerStep").classList.remove("hidden");
+  updateTurn();
+};
+
+function revealAnswers(){
+  $("answerStep").classList.add("hidden");$("handoff").classList.add("hidden");$("reveal").classList.remove("hidden");
+  $("answerBoxes").innerHTML=names().map((n,i)=>`<div class="answerbox"><h3>${escapeHtml(n)}</h3><p>${escapeHtml(answers[i])}</p></div>`).join("");
+  session.rounds.push({id:currentCard.id,question:currentCard.text,category:currentCard.cat,answers:[...answers]});
+  $("nextQuestion").textContent=usedIds.size>=pool.length?"完成本輪對話 →":"抽下一張牌 →";
+}
+
+$("nextQuestion").onclick=()=>{
+  if(usedIds.size>=pool.length){finish();return;}
+  cardLocked=false;
+  currentCard=null;
+  resetTurnUI();
+  renderFanStrip();
+  updateHeader();
+  $("question").textContent="請從上方牌列點選一張未抽過的卡片，或按「隨機抽一張」。";
+  $("typeBadge").textContent="今天想聊什麼：等待抽卡";
+  $("catTag").textContent="NEXT";
+  $("cardIdTag").textContent="BETWEEN US";
+  $("starTag").textContent="✳";
+  $("questionCard").style.background="var(--yellow)";
+};
+
+function finish(){
+  const h=JSON.parse(localStorage.getItem("bu_history")||"[]");
+  h.unshift(session);localStorage.setItem("bu_history",JSON.stringify(h.slice(0,20)));
+  show("done");
+}
+
+$("quit").onclick=()=>{
+  if(session && session.rounds.length){
+    const h=JSON.parse(localStorage.getItem("bu_history")||"[]");
+    h.unshift(session);localStorage.setItem("bu_history",JSON.stringify(h.slice(0,20)));
+  }
+  show("setup");loadHistory();
+};
+
+$("backHome").onclick=()=>{show("setup");loadHistory();};
 loadHistory();
 </script>
 </body>
