@@ -164,7 +164,7 @@ h1{font-size:clamp(32px,8vw,52px);line-height:1.08;letter-spacing:-.05em;margin:
       <textarea class="answer" id="answer" maxlength="1000" placeholder="寫下你的想法……"></textarea>
       <button class="primary" id="submitAnswer">送出回答</button>
     </div>
-
+<button type="button" class="secondary" id="skipQuestion" style="width:100%;margin-top:8px">直接跳下一題（不填寫）→</button>
     <div id="handoff" class="panel handoff hidden">
       <div class="emoji">🤫</div><h2>換另一位回答囉</h2><p id="handoffText">請把手機交給另一位玩家。<br>上一位的答案會先保密。</p>
       <button class="primary" id="nextPlayer">交給另一位 →</button>
@@ -495,7 +495,24 @@ $("submitAnswer").onclick=()=>{
     revealAnswers();
   }
 };
-
+$("skipQuestion").onclick = () => {
+  if (usedIds.size >= pool.length) {
+    finish();
+    return;
+  }
+  cardLocked = false;
+  currentCard = null;
+  resetTurnUI();
+  renderFanStrip();
+  updateHeader();
+  $("question").textContent = "請從上方牌列點選一張未抽過的卡片，或按「隨機抽一張」。";
+  $("typeBadge").textContent = "今天想聊什麼：等待抽卡";
+  $("catTag").textContent = "NEXT";
+  $("cardIdTag").textContent = "BETWEEN US";
+  $("starTag").textContent = "✳";
+  $("questionCard").style.background = "var(--yellow)";
+};
+  
 $("nextPlayer").onclick=()=>{
   player=1;$("answer").value="";
   $("handoff").classList.add("hidden");
